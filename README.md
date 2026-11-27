@@ -22,7 +22,15 @@ Personal stats and sports favorites live in `src/data/interests.ts`. Fill in the
 
 Two selected Hamro Bhasha App Store previews show the dashboard and voice practice for the upcoming app update. The gallery links to both app stores to explore more. WebP copies in `public/projects/` preserve their full 1206 × 2622 dimensions. They show the wider team's product; the project page identifies personal contributions separately.
 
-Profile, experience, education, and project content draw on the supplied CV and prior profile details. Meltdown's website project is included based on the user's confirmation, with company context from https://meltdownnepal.com/. Research and AURA are marked ongoing.
+Profile, experience, education, and project content draw on the supplied CV and prior profile details. Meltdown's website project is included based on the user's confirmation, with company context from https://meltdownnepal.com/. AURA is marked ongoing.
+
+## Independent research
+
+The homepage highlights the independent Nepali-English speech-recognition working report. The research overview is https://sanskart.com.np/speech-research, with both a browser-readable PDF and a download button. The dated v0.6 report is served from `public/research/nepali-english-asr-v0.6.pdf`; it is an unchanged copy of the author's 27 November 2026 report. `src/data/research.ts` contains the version, download metadata, preview image, and publication-status wording.
+
+This is an independently shared working report, not a journal or peer-reviewed publication. Its sample and training-exposure limitations remain explicit. The research repository is linked separately; publication of this PDF does not claim that the repository already contains every v0.6 artifact.
+
+Vite also builds `speech-research.html` so LinkedIn and other crawlers receive research-specific Open Graph metadata without running JavaScript. Cloudflare's default HTML handling serves that file at `/speech-research`. When replacing the paper, update its metadata in `src/data/research.ts` and `speech-research.html`, and regenerate the cover preview.
 
 ## Cloudflare Workers
 

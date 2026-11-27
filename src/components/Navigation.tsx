@@ -24,6 +24,7 @@ const Navigation = ({ mobileControls }: { mobileControls?: ReactNode }) => {
         <nav aria-label="Main navigation" className="flex w-full sm:w-auto items-center justify-between sm:gap-8 text-sm">
           <NavLink to="/" end className="nav-link py-3" activeClassName="text-primary">home</NavLink>
           <NavLink to="/people" className="nav-link py-3" activeClassName="text-primary">profile</NavLink>
+          <NavLink to="/speech-research" className="nav-link py-3" activeClassName="text-primary">research</NavLink>
           <NavLink to="/expertise" className="nav-link py-3" activeClassName="text-primary">expertise</NavLink>
           <NavLink to="/connect" className="nav-link py-3" activeClassName="text-primary">connect</NavLink>
         </nav>

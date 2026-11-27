@@ -10,6 +10,7 @@ import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import OutsideWorkSection from "@/components/OutsideWorkSection";
+import ResearchSection from "@/components/ResearchSection";
 
 const Index = () => {
   const [casual, setCasual] = useState(false);
@@ -24,6 +25,7 @@ const Index = () => {
       } />
       <main id="main-content" tabIndex={-1}>
         <HeroSection casual={casual} onModeChange={setCasual} />
+        <ResearchSection />
         {casual && (
           <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
             <OutsideWorkSection />

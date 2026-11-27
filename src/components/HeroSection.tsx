@@ -35,6 +35,7 @@ const HeroSection = ({ casual, onModeChange }: HeroSectionProps) => (
           <Link to={casual ? "/people" : "/connect"} className="inline-flex items-center justify-center gap-3 border border-primary text-primary px-6 py-3 min-h-12 rounded hover:bg-secondary transition-colors">
             {casual ? "Get to know me" : "Contact me"} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </Link>
+          {!casual && <Link to="/speech-research" className="inline-flex items-center justify-center min-h-12 px-2 font-medium text-primary hover:underline underline-offset-4">Read my research</Link>}
         </div>
       </motion.div>
       <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false" className="group hidden w-full max-w-[28rem] justify-self-end text-primary lg:block">

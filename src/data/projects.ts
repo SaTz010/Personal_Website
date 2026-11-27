@@ -1,3 +1,5 @@
+import { researchPaper } from "./research";
+
 export interface Project {
   slug: string;
   title: string;
@@ -8,7 +10,8 @@ export interface Project {
   focus: string;
   contributions: string[];
   outcome: string;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; download?: string }[];
+  paper?: typeof researchPaper;
   note?: string;
   screenshots?: { src: string; alt: string }[];
 }
@@ -67,19 +70,24 @@ export const projects: Project[] = [
   {
     slug: "speech-research",
     title: "Nepali–English Speech Recognition",
-    category: "Independent research · October 2026–present",
-    status: "Ongoing research",
-    summary: "Evaluating speech recognition on mixed Nepali–English audio with controlled experiments and repeatable scoring.",
-    stack: ["Python", "Whisper", "Google Cloud Speech-to-Text", "WER / CER"],
-    focus: "Evaluating recognition of audio that switches between Nepali and English, while keeping API experiments recoverable and results comparable.",
+    category: "Independent research · Working report",
+    status: "Report v0.6 available · Not peer reviewed",
+    summary: researchPaper.summary,
+    stack: ["Python", "Whisper", "Code mixing", "WER / CER", "Reproducible evaluation"],
+    focus: "Examining how Nepali–English code mixing relates to transcription errors across three configured Whisper systems, using identical audio and references while distinguishing measured agreement from broader claims about recognition quality.",
     contributions: [
-      "Ran controlled Whisper pilot evaluations on mixed Nepali–English audio.",
-      "Implemented word error rate (WER) and character error rate (CER) scoring.",
-      "Built API evaluation workflows with checkpointing, failure recovery, and offline tests.",
+      "Compared local Whisper Large V2, hosted whisper-1, and an externally developed code-mix-specialized Large V3 Turbo on 1,198 audio clips, covering about 199 minutes from 22 videos and two source channels.",
+      "Evaluated word error rate (WER), character error rate (CER), and their association with code-mixing intensity, with source-video uncertainty analysis and bounded reference checks.",
+      "Documented saved-output reproduction, evaluation settings, and training-exposure limitations. The work evaluates existing systems; it does not claim to have trained the specialized model.",
     ],
-    outcome: "Controlled pilots, scoring, and evaluation workflows are complete. The broader code-mixing benchmark remains in progress.",
-    links: [{ label: "View repository", href: "https://github.com/SaTz010/Research-asr" }],
-    note: "Ongoing research; no final benchmark results are claimed here.",
+    outcome: "Version 0.6 is available as a 20-page independent working report. The specialized configuration has lower measured transcript error on this sample, while more balanced code mixing does not show a steady increase in word errors. These findings do not establish universal superiority, a causal effect of fine-tuning, or performance on verified unseen speech.",
+    links: [
+      { label: "Download paper (PDF)", href: researchPaper.href, download: researchPaper.filename },
+      { label: "Read paper in browser", href: researchPaper.href },
+      { label: "View repository", href: "https://github.com/SaTz010/Research-asr" },
+    ],
+    paper: researchPaper,
+    note: researchPaper.notice,
   },
   {
     slug: "aura",

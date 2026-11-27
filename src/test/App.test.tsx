@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
+import { researchPaper } from "@/data/research";
 
 beforeAll(() => {
   vi.stubGlobal("IntersectionObserver", class {
@@ -25,6 +26,36 @@ afterEach(() => {
 afterAll(() => vi.unstubAllGlobals());
 
 describe("portfolio navigation", () => {
+  it("features the downloadable working report before the project list", () => {
+    render(<App />);
+
+    const research = screen.getByRole("region", { name: researchPaper.title });
+    const projects = screen.getByRole("region", { name: "From corporate wellness to language learning." });
+    expect(research.compareDocumentPosition(projects) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(research).getByRole("link", { name: "Download research paper" })).toHaveAttribute("href", researchPaper.href);
+    expect(within(research).getByRole("link", { name: "Download research paper" })).toHaveAttribute("download", researchPaper.filename);
+    expect(within(research).getByText(/Not peer reviewed/)).toBeInTheDocument();
+
+    fireEvent.click(within(research).getByRole("link", { name: "Read research overview" }));
+    expect(window.location.pathname).toBe("/speech-research");
+    expect(document.title).toBe(`${researchPaper.title} | Sanskar Ananta Tiwari`);
+  });
+
+  it("provides separate browser-reading and download actions on the research page", () => {
+    render(<App />);
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", { name: "research" }));
+
+    const download = screen.getByRole("link", { name: "Download paper (PDF)" });
+    const read = screen.getByRole("link", { name: "Read paper in browser" });
+    expect(download).toHaveAttribute("href", researchPaper.href);
+    expect(download).toHaveAttribute("download", researchPaper.filename);
+    expect(download).not.toHaveAttribute("target");
+    expect(read).toHaveAttribute("href", researchPaper.href);
+    expect(read).toHaveAttribute("target", "_blank");
+    expect(read).not.toHaveAttribute("download");
+    expect(screen.getByText(researchPaper.notice)).toBeInTheDocument();
+  });
+
   it("introduces the work with one main heading and a project shortcut", () => {
     render(<App />);
 
