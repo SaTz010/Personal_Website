@@ -26,7 +26,7 @@ Profile, experience, education, and project content draw on the supplied CV and 
 
 ## Independent research
 
-The homepage highlights the independent Nepali-English speech-recognition working report. The research overview is https://sanskart.com.np/speech-research, with both a browser-readable PDF and a download button. The dated v0.6 report is served from `public/research/nepali-english-asr-v0.6.pdf`; it is an unchanged copy of the author's 27 November 2026 report. `src/data/research.ts` contains the version, download metadata, preview image, and publication-status wording.
+The homepage highlights the independent Nepali-English speech-recognition working report. The research overview is https://sanskart.com.np/speech-research, with both a browser-readable PDF and a download button. The public download uses the descriptive filename `nepali-english-speech-recognition.pdf`, served from `public/research/`. It is an unchanged copy of the author's 27 November 2026 v0.6 report. The earlier `nepali-english-asr-v0.6.pdf` asset is preserved so existing links continue to work. `src/data/research.ts` contains the version, download metadata, preview image, and publication-status wording.
 
 This is an independently shared working report, not a journal or peer-reviewed publication. Its sample and training-exposure limitations remain explicit. The research repository is linked separately; publication of this PDF does not claim that the repository already contains every v0.6 artifact.
 
