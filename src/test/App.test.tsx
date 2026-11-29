@@ -187,6 +187,32 @@ describe("portfolio navigation", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Let's Connect" })).toBeInTheDocument();
   });
 
+  it.each([
+    ["Wanna play together?", "valorant", "Hi Sanskar, I'd like to play VALORANT together!"],
+    ["Hit the gym together", "gym", "Hi Sanskar, I'd like to hit the gym together!"],
+    ["Watch a game together", "sports", "Hi Sanskar, I'd like to watch a game together!"],
+  ])("opens the website form from %s with an editable invitation", (label, invite, message) => {
+    const fetchMock = vi.spyOn(window, "fetch");
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Casual view" }));
+    fireEvent.click(screen.getByRole("link", { name: label }));
+    expect(window.location.pathname).toBe("/connect");
+    expect(window.location.search).toBe(`?invite=${invite}`);
+    expect(window.location.hash).toBe("#contact");
+    expect(screen.getByRole("radio", { name: "Something else" })).toBeChecked();
+    expect(screen.getByLabelText("Your message")).toHaveValue(message);
+    fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "Can we plan for Saturday?" } });
+    expect(screen.getByLabelText("Your message")).toHaveValue("Can we plan for Saturday?");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("ignores an unknown invitation without filling a message", () => {
+    window.history.replaceState({}, "", "/connect?invite=__proto__");
+    render(<App />);
+    expect(screen.getByLabelText("Your message")).toHaveValue("");
+    expect(screen.getByRole("radio", { name: "Something else" })).not.toBeChecked();
+  });
+
   it("opens contact details and marks the current navigation page", () => {
     render(<App />);
 

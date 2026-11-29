@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ContactForm from "@/components/ContactForm";
+import { MemoryRouter } from "react-router-dom";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
@@ -14,7 +15,7 @@ function fill() {
 
 describe("contact form", () => {
   it("requires a topic, name, valid reply email and message", () => {
-    render(<ContactForm />);
+    render(<ContactForm />, { wrapper: MemoryRouter });
     const form = screen.getByRole("form") as HTMLFormElement;
     expect(form.checkValidity()).toBe(false);
     fill();
@@ -24,7 +25,7 @@ describe("contact form", () => {
   });
 
   it("keeps categories mutually exclusive", () => {
-    render(<ContactForm />);
+    render(<ContactForm />, { wrapper: MemoryRouter });
     fireEvent.click(screen.getByRole("radio", { name: "Research & feedback" }));
     fireEvent.click(screen.getByRole("radio", { name: "Project collaboration" }));
     expect(screen.getByRole("radio", { name: "Project collaboration" })).toBeChecked();
@@ -36,7 +37,7 @@ describe("contact form", () => {
     let resolve!: (value: Response) => void;
     const fetchMock = vi.fn<typeof fetch>(() => new Promise<Response>((done) => { resolve = done; }));
     vi.stubGlobal("fetch", fetchMock);
-    render(<ContactForm />);
+    render(<ContactForm />, { wrapper: MemoryRouter });
     const form = fill();
     fireEvent.submit(form);
     expect(screen.getByRole("button", { name: "Sending…" })).toBeDisabled();
@@ -60,7 +61,7 @@ describe("contact form", () => {
         json: async () => ({}),
       });
     vi.stubGlobal("fetch", fetchMock);
-    render(<ContactForm />);
+    render(<ContactForm />, { wrapper: MemoryRouter });
     fireEvent.submit(fill());
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(failure === "rate-limit" ? "wait a minute" : "couldn't confirm delivery"));
     expect(screen.getByLabelText("Your message")).toHaveValue("A question about your ASR study.");

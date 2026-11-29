@@ -1,4 +1,5 @@
 import { ArrowUpRight, Dumbbell, Gamepad2, Trophy, Tv } from "lucide-react";
+import { Link } from "react-router-dom";
 import { gymStats, sportsFavorites, valorantStats } from "@/data/interests";
 
 const OutsideWorkSection = () => (
@@ -31,7 +32,7 @@ const OutsideWorkSection = () => (
           ))}
         </dl>
         <p className="text-xs text-muted-foreground mt-4">Serious stats. Occasionally unserious ones.</p>
-        <a href="mailto:tiwarisanskar123@gmail.com?subject=VALORANT%20game" className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded border border-primary px-5 min-h-12 mt-6 font-medium text-link-red-hover hover:bg-secondary transition-colors">Wanna play together?<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>
+        <Link to="/connect?invite=valorant#contact" className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded border border-primary px-5 min-h-12 mt-6 font-medium text-link-red-hover hover:bg-secondary transition-colors">Wanna play together?<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></Link>
       </div>
     </section>
 
@@ -52,7 +53,7 @@ const OutsideWorkSection = () => (
             </div>
           ))}
         </dl>
-        <a href="mailto:tiwarisanskar123@gmail.com?subject=Gym%20session" className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded border border-primary px-5 min-h-12 mt-6 font-medium text-link-red-hover hover:bg-secondary transition-colors">Hit the gym together<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>
+        <Link to="/connect?invite=gym#contact" className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded border border-primary px-5 min-h-12 mt-6 font-medium text-link-red-hover hover:bg-secondary transition-colors">Hit the gym together<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></Link>
       </div>
     </section>
 
@@ -81,7 +82,7 @@ const OutsideWorkSection = () => (
             <dd className="font-serif text-2xl sm:text-3xl break-words">{sportsFavorites.idol ?? "To be revealed"}</dd>
           </div>
         </dl>
-        <a href="mailto:tiwarisanskar123@gmail.com?subject=Watch%20a%20game%20together" className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded border border-primary px-5 min-h-12 mt-6 font-medium text-link-red-hover hover:bg-secondary transition-colors">Watch a game together<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>
+        <Link to="/connect?invite=sports#contact" className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded border border-primary px-5 min-h-12 mt-6 font-medium text-link-red-hover hover:bg-secondary transition-colors">Watch a game together<ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" /></Link>
       </div>
     </section>
   </section>

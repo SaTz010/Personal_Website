@@ -1,12 +1,21 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { Loader2, Send } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactTopics } from "@/data/contact";
 
+const invitationMessages = new Map([
+  ["valorant", "Hi Sanskar, I'd like to play VALORANT together!"],
+  ["gym", "Hi Sanskar, I'd like to hit the gym together!"],
+  ["sports", "Hi Sanskar, I'd like to watch a game together!"],
+]);
+
 const ContactForm = () => {
   const id = useId();
+  const [searchParams] = useSearchParams();
+  const initialMessage = invitationMessages.get(searchParams.get("invite") ?? "") ?? "";
   const sending = useRef(false);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
@@ -71,7 +80,7 @@ const ContactForm = () => {
         <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
           {contactTopics.map((topic) => (
             <div key={topic.value} className="relative min-w-0">
-              <input id={`${id}-${topic.value}`} className="peer sr-only" type="radio" name="category" value={topic.value} required />
+              <input id={`${id}-${topic.value}`} className="peer sr-only" type="radio" name="category" value={topic.value} defaultChecked={Boolean(initialMessage) && topic.value === "general"} required />
               <label
                 htmlFor={`${id}-${topic.value}`}
                 className="flex min-h-12 cursor-pointer items-center rounded-md border border-input px-3 py-3 text-sm leading-snug transition-colors hover:border-primary/50 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-link-red-hover peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
@@ -96,7 +105,7 @@ const ContactForm = () => {
 
       <div className="mb-6">
         <label htmlFor={`${id}-message`} className="block text-sm font-medium mb-2">Your message</label>
-        <Textarea id={`${id}-message`} name="message" disabled={status === "sending"} placeholder="A little context, an idea, or a question…" required maxLength={5000} rows={5} className="resize-y bg-background text-base leading-relaxed" />
+        <Textarea id={`${id}-message`} name="message" defaultValue={initialMessage} disabled={status === "sending"} placeholder="A little context, an idea, or a question…" required maxLength={5000} rows={5} className="resize-y bg-background text-base leading-relaxed" />
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
