@@ -1,5 +1,6 @@
 {
   "name": "personal-website",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-04",
   "workers_dev": true,
   "routes": [
@@ -11,8 +12,20 @@
   ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*"],
     "not_found_handling": "single-page-application"
   },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "tiwarisanskar123@gmail.com" }
+  ],
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "27062901",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

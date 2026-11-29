@@ -199,6 +199,6 @@ describe("portfolio navigation", () => {
     expect(within(navigation).getByRole("link", { name: "connect" })).toHaveAttribute("aria-current", "page");
     expect(screen.getAllByRole("link", { name: "tiwarisanskar123@gmail.com" })[0]).toHaveAttribute("href", "mailto:tiwarisanskar123@gmail.com");
     expect(screen.getByRole("form", { name: "Send a message" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
   });
 });
