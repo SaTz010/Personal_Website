@@ -32,6 +32,12 @@ This is an independently shared working report, not a journal or peer-reviewed p
 
 Vite also builds `speech-research.html` so LinkedIn and other crawlers receive research-specific Open Graph metadata without running JavaScript. Cloudflare's default HTML handling serves that file at `/speech-research`. When replacing the paper, update its metadata in `src/data/research.ts` and `speech-research.html`, and regenerate the cover preview.
 
+## Contact form
+
+The homepage contact section and `/connect` share `src/components/ContactForm.tsx`. Visitors can select a research, project, work, or general topic and enter their name, reply email, and message. Native required-field, email-format, and length constraints are in place. This is currently a frontend preview: the page explicitly says messages cannot be sent, the send button is disabled, and submit events are prevented. No message is transmitted, stored, or marked as delivered. The direct email link remains available.
+
+To enable delivery, connect a server-side email endpoint, validate the submitted fields on the server, and enable the button only with real success/error handling. The form field names are `category`, `name`, `email`, and `message`. Email-provider credentials belong in server-side Cloudflare secrets, never in React code or `VITE_*` environment variables. Provider setup, spam protection, and actual email delivery are deferred until email integration is requested.
+
 ## Cloudflare Workers
 
 Cloudflare Workers Builds builds and deploys each push to `main` at https://sanskart.com.np. The deployment is also available at https://personal-website.tiwarisanskar123.workers.dev. The connected project is `personal-website`, with build command `npm run build` and deploy command `npx wrangler deploy`.

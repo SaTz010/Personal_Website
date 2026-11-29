@@ -190,11 +190,15 @@ describe("portfolio navigation", () => {
   it("opens contact details and marks the current navigation page", () => {
     render(<App />);
 
+    expect(screen.getByRole("form", { name: "Send a message" })).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole("link", { name: "Contact me" }));
 
     expect(screen.getByRole("heading", { level: 1, name: "Let's Connect" })).toBeInTheDocument();
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
     expect(within(navigation).getByRole("link", { name: "connect" })).toHaveAttribute("aria-current", "page");
     expect(screen.getAllByRole("link", { name: "tiwarisanskar123@gmail.com" })[0]).toHaveAttribute("href", "mailto:tiwarisanskar123@gmail.com");
+    expect(screen.getByRole("form", { name: "Send a message" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
   });
 });
