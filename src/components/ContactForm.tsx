@@ -38,13 +38,13 @@ const ContactForm = () => {
       if (!response.ok || result.success !== true) {
         throw new Error(response.status === 429
           ? "Too many messages. Please wait a minute and try again."
-          : "We couldn't confirm delivery. Please try again or email me directly.");
+          : "We couldn't confirm delivery. Please try again in a moment.");
       }
       form.reset();
       setStatus("success");
     } catch (error) {
       setError(error instanceof Error && error.message.startsWith("Too many messages.")
-        ? error.message : "We couldn't confirm delivery. Please try again or email me directly.");
+        ? error.message : "We couldn't confirm delivery. Please try again in a moment.");
       setStatus("error");
     } finally {
       sending.current = false;
@@ -64,11 +64,9 @@ const ContactForm = () => {
         Have a question or an idea? Pick a topic and tell me a little about it.
       </p>
 
-      <div id={`${id}-delivery-note`} className="mb-7 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
-        <p>Your message goes straight to my inbox. You can also {" "}
-          <a href="mailto:tiwarisanskar123@gmail.com" className="text-link-red-hover underline underline-offset-4">email me directly</a>.
-        </p>
-      </div>
+      <p id={`${id}-delivery-note`} className="mb-7 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
+        Your message goes straight to my inbox.
+      </p>
 
       <div hidden aria-hidden="true">
         <label htmlFor={`${id}-website`}>Leave this field empty</label>

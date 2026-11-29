@@ -65,7 +65,7 @@ describe("contact form", () => {
     fireEvent.submit(fill());
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(failure === "rate-limit" ? "wait a minute" : "couldn't confirm delivery"));
     expect(screen.getByLabelText("Your message")).toHaveValue("A question about your ASR study.");
-    expect(screen.getByRole("link", { name: "email me directly" })).toHaveAttribute("href", "mailto:tiwarisanskar123@gmail.com");
+    expect(screen.queryByRole("link", { name: "email me directly" })).not.toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
   });

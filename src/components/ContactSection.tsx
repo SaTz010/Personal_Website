@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, ArrowUpRight, MapPin } from "lucide-react";
+import { Linkedin, Github, ArrowUpRight, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
 import ContactForm from "@/components/ContactForm";
 
@@ -21,7 +21,6 @@ const ContactSection = ({ showLabel = true }: { showLabel?: boolean }) => {
   }, []);
 
   const contacts = [
-    { icon: Mail, text: "tiwarisanskar123@gmail.com", href: "mailto:tiwarisanskar123@gmail.com", external: false },
     { icon: Linkedin, text: "LinkedIn", href: "https://www.linkedin.com/in/sanskar-tiwari10/", external: true },
     { icon: Github, text: "GitHub", href: "https://github.com/SaTz010", external: true },
   ];

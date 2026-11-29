@@ -34,7 +34,7 @@ Vite also builds `speech-research.html` so LinkedIn and other crawlers receive r
 
 ## Contact form
 
-The homepage contact section and `/connect` share `src/components/ContactForm.tsx`. The form submits a research, project, work, or general message to `POST /api/contact` in `worker/index.ts`. It keeps the draft on errors and clears it only after Cloudflare accepts the send. Acceptance does not guarantee inbox placement. The direct email link remains available.
+The homepage contact section and `/connect` share `src/components/ContactForm.tsx`. The form submits a research, project, work, or general message to `POST /api/contact` in `worker/index.ts`. It keeps the draft on errors and clears it only after Cloudflare accepts the send. Acceptance does not guarantee inbox placement. Website pages use the form rather than displaying the recipient address or direct email links.
 
 The native `EMAIL` binding is restricted to `tiwarisanskar123@gmail.com`, sent from `contact@sanskart.com.np`, with the visitor's address as Reply-To. No email API key is needed. Before deployment, onboard `sanskart.com.np` in Cloudflare Email Sending and verify this Gmail destination. Sends to verified destinations are free on Workers Free: https://developers.cloudflare.com/email-service/platform/pricing/. Do not enable automatic visitor receipts, arbitrary recipients, or a paid plan for this form.
 

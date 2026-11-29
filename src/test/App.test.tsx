@@ -217,13 +217,16 @@ describe("portfolio navigation", () => {
     render(<App />);
 
     expect(screen.getByRole("form", { name: "Send a message" })).toBeInTheDocument();
+    expect(document.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument();
+    expect(screen.queryByText("tiwarisanskar123@gmail.com")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("link", { name: "Contact me" }));
 
     expect(screen.getByRole("heading", { level: 1, name: "Let's Connect" })).toBeInTheDocument();
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
     expect(within(navigation).getByRole("link", { name: "connect" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getAllByRole("link", { name: "tiwarisanskar123@gmail.com" })[0]).toHaveAttribute("href", "mailto:tiwarisanskar123@gmail.com");
+    expect(document.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument();
+    expect(screen.queryByText("tiwarisanskar123@gmail.com")).not.toBeInTheDocument();
     expect(screen.getByRole("form", { name: "Send a message" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
   });

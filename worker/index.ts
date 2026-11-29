@@ -59,7 +59,7 @@ export async function handleContact(request: Request, env: Pick<Env, "EMAIL" | "
       return json(429, { error: "Too many messages. Please wait a minute and try again." }, { "Retry-After": "60" });
     }
   } catch {
-    return json(503, { error: "Messaging is temporarily unavailable. Please email me directly." });
+    return json(503, { error: "Messaging is temporarily unavailable. Please try again in a moment." });
   }
 
   let body: unknown;
@@ -96,7 +96,7 @@ export async function handleContact(request: Request, env: Pick<Env, "EMAIL" | "
   } catch {
     // Do not log visitor content, email addresses or provider exceptions containing PII.
     console.error("contact_email_send_failed");
-    return json(502, { error: "We couldn't confirm delivery. Please try again or email me directly." });
+    return json(502, { error: "We couldn't confirm delivery. Please try again in a moment." });
   }
 }
 
